@@ -5,6 +5,8 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Purpose](https://img.shields.io/badge/Purpose-Aviation%20Training%20Simulation-00b4d8?style=flat-square)
 
+**[Live Demo (GitHub Pages)](https://b198-thedev.github.io/airline-dcs-simulator/)**
+
 An interactive **Departure Control System (DCS)** learning simulation modeled around a fictional airline (**NDairlines**). Built for aviation interns, junior developers, and students exploring how passenger check-in interfaces and ground-operations admin dashboards work together.
 
 > **Disclaimer:** This simulation is created strictly for educational purposes.
@@ -35,7 +37,8 @@ An interactive **Departure Control System (DCS)** learning simulation modeled ar
 │   ├── admin_panel.html   # Full DCS operations & analytics admin dashboard
 │   ├── images/            # Airline branding & visual assets
 │   └── README.md          # Short EN/TR training notice
-└── index.html             # Standalone AURORA themed HTML/CSS mini-page
+├── index.html             # Live demo landing page linking both DCS modules
+└── aurora.html            # Standalone AURORA themed HTML/CSS mini-page
 ```
 
 ---

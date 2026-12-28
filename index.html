@@ -1,104 +1,202 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AURORA</title>
-    <style>
-        
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(125deg, #020024, #090979, #00d4ff, #02edaa, #090979);
-            background-size: 400% 400%;
-            animation: auroraEffect 15s ease infinite;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDairlines — Departure Control System Simulator</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --card: rgba(15, 25, 45, 0.72);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0ea5e9;
+      --gold: #eab308;
+    }
 
-        
-        @keyframes auroraEffect {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Şeffaf ve şık içerik kartı */
-        .container {
-            text-align: center;
-            background: rgba(255, 255, 255, 0.08);
-            padding: 3rem;
-            border-radius: 20px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            max-width: 600px;
-            width: 90%;
-        }
+    body {
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(14, 165, 233, 0.2), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(234, 179, 8, 0.1), transparent 40%),
+        linear-gradient(160deg, #060b16 0%, #0b162a 55%, #071020 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+    }
 
-        h1 {
-            font-size: 2.8rem;
-            margin-bottom: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
-        }
+    .container {
+      width: 100%;
+      max-width: 920px;
+    }
 
-        p {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            color: #e0e0e0;
-            font-style: italic;
-        }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
 
-        .quote {
-            margin: 25px 0;
-            font-size: 1rem;
-            border-left: 3px solid #02edaa;
-            padding-left: 15px;
-            text-align: left;
-        }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
 
-        /* Aurora tarzı parıldayan buton */
-        .btn {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 30px;
-            color: #020024;
-            background: #02edaa;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 15px rgba(2, 237, 170, 0.4);
-        }
+    .subtitle {
+      max-width: 660px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 36px;
+    }
 
-        .btn:hover {
-            background: #00d4ff;
-            transform: translateY(-3px);
-            box-shadow: 0 0 25px rgba(0, 212, 255, 0.8);
-        }
-    </style>
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.5);
+      box-shadow: 0 20px 44px rgba(2, 8, 23, 0.45);
+    }
+
+    .card-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .card.admin .card-tag {
+      color: var(--gold);
+    }
+
+    .card h2 {
+      font-size: 1.4rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card.admin .cta {
+      color: var(--gold);
+    }
+
+    footer {
+      margin-top: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(203, 213, 225, 0.25);
+    }
+
+    footer a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+  </style>
 </head>
 <body>
+  <main class="container">
+    <div class="badge">Educational Simulation • NDairlines</div>
+    <h1>Departure Control System Simulator</h1>
+    <p class="subtitle">
+      An interactive airline operations and passenger check-in training environment built with pure HTML5, CSS3, and vanilla JavaScript. Choose a module below to explore the live demo.
+    </p>
 
-    <div class="container">
-        <h1>AURORA</h1>
-        <p>Aksnes sevenler kulübüne hoş geldin. Evrenin en saf sesine ve masalsı dünyasına ufak bir yolculuk...</p>
-        
-        <div class="quote">
-            "And I need a place to go... Don't forgive me, cause I'm running away."
+    <section class="grid" aria-label="Simulation modules">
+      <a class="card" href="./Departure%20Control%20System%20Learning%20Simulation/anasayfa.html">
+        <div>
+          <div class="card-tag">Passenger View</div>
+          <h2>Passenger Portal &amp; Seat Map</h2>
+          <p>
+            Interactive Economy and Business cabin seat selection with occupied/unavailable state handling, selected-seat summary, and dynamic total pricing.
+          </p>
         </div>
+        <span class="cta">Launch Passenger Portal →</span>
+      </a>
 
-        <a href="https://www.youtube.com/@AURORAMUSIC" target="_blank" class="btn">Müziğe Dokun</a>
-    </div>
+      <a class="card admin" href="./Departure%20Control%20System%20Learning%20Simulation/admin_panel.html">
+        <div>
+          <div class="card-tag">Operations View</div>
+          <h2>DCS Admin Dashboard</h2>
+          <p>
+            Manage flights, monitor boarding/delay states, inspect cabin seat grids, generate print-ready boarding passes, and analyze KPIs with interactive charts and pivot tables.
+          </p>
+        </div>
+        <span class="cta">Launch Admin Panel →</span>
+      </a>
+    </section>
 
+    <footer>
+      <span>Created for educational purposes only · Interface content in Turkish</span>
+      <span><a href="https://github.com/B198-thedev/airline-dcs-simulator" target="_blank" rel="noopener">View Source on GitHub</a></span>
+    </footer>
+  </main>
 </body>
 </html>
