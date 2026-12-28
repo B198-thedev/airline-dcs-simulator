@@ -1,9 +1,9 @@
-#EN 
+# EN
 
-This project can be used by the interns or juniors that works at a Airlines Company. This is a simulation made for educational porpuses only.
+This project can be used by interns or junior developers working in the airline industry. It is a simulation created for educational purposes only.
 
 ---
 
-#TR
+# TR
 
 Bu proje, bir havayolu şirketinde çalışan stajyerler veya junior (yeni başlayan) yazılımcılar tarafından kullanılabilir. Tamamen eğitim amaçlı geliştirilmiş bir simülasyondur.
