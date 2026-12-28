@@ -13,6 +13,14 @@ An interactive **Departure Control System (DCS)** learning simulation modeled ar
 
 ---
 
+## Screenshots
+
+| DCS Operations Admin Dashboard | Live Demo Landing Page |
+| :---: | :---: |
+| ![DCS Admin Dashboard](docs/screenshots/dcs-admin.png) | ![DCS Landing Page](docs/screenshots/dcs-landing.png) |
+
+---
+
 ## Highlights
 
 ### 1. Passenger Portal & Cabin Seat Map (`anasayfa.html`)
