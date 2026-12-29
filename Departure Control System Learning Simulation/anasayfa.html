@@ -264,6 +264,7 @@ s
   <ul class="nav-links">
     <li><a href="#hero">Ana Sayfa</a></li>
     <li><a href="#features">Hizmetler</a></li>
+    <li><a href="#seats">Koltuk Seçimi</a></li>
     <li><a href="#destinations">Destinasyonlar</a></li>
     <li><a href="#contact">İletişim</a></li>
   </ul>
@@ -284,16 +285,10 @@ s
   <div class="hero-content">
     <div class="hero-badge">✈ 2026'nın En İyi Havayolu</div>
     <h1 class="hero-title"> <span>ND HAVAYOLLARI</span><br></h1>
-    <p class="hero-desc"></p>
-    <div class="hero-login-box">
-      <h2 style="font-size:22px;font-weight:800;margin-bottom:6px;">🔐 <span style="background:linear-gradient(135deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Yönetici Girişi</span></h2>
-      <p style="color:var(--gray);font-size:14px;margin-bottom:24px;">Admin paneline erişmek için şifrenizi girin.</p>
-      <form class="login-form" onsubmit="checkDevPassword(event)">
-        <input type="text" id="devUsername" placeholder="Kullanıcı Adı" required>
-        <input type="password" id="devPassword" placeholder="Şifre" required>
-        <button type="submit" class="confirm-btn">Giriş Yap</button>
-      </form>
-      <p style="font-size:11px;color:var(--gray);margin-top:14px;opacity:0.6;">Yetkisiz erişim yasaktır.</p>
+    <p class="hero-desc">Boeing 737-800 interaktif kabin haritasında koltuğunuzu seçin, rezervasyonunuzu oluşturun ve eğitim amaçlı DCS operasyon panelini keşfedin.</p>
+    <div class="hero-buttons">
+      <a href="#seats" class="btn-primary">✈ Koltuk Seç</a>
+      <a href="admin_panel.html" class="btn-outline">Operations Dashboard →</a>
     </div>
   </div>
   <div class="scroll-indicator">
@@ -316,7 +311,7 @@ s
   </div>
 </section>
 
-<!-- SEAT MAP 
+<!-- SEAT MAP -->
 <section class="seat-section" id="seats">
   <div class="seat-container">
     <div class="section-header">
@@ -601,13 +596,14 @@ s
 <div class="modal-overlay" id="devAccessModal">
   <div class="modal">
     <h2>🔐 <span>Dev Access</span></h2>
-    <p>Yönetici paneline erişim için şifreyi girin.</p>
+    <p>Yönetici paneline erişim için demo bilgilerini girin.</p>
     <form class="login-form" onsubmit="checkDevPassword(event)">
+      <input type="text" id="devUsername" placeholder="Kullanıcı Adı" required>
       <input type="password" id="devPassword" placeholder="Şifre" required>
       <button type="submit" class="confirm-btn">Giriş</button>
     </form>
     <p style="font-size:11px; color:var(--gray); margin-top:10px;">
-      Demo şifre: <strong>ndadmin2026</strong>
+      Demo giriş: <strong>admin</strong> / <strong>terminal</strong>
     </p>
     <button class="modal-close" onclick="closeModal('devAccessModal')" style="margin-top:15px">İptal</button>
   </div>

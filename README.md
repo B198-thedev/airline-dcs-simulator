@@ -24,7 +24,7 @@ An interactive **Departure Control System (DCS)** learning simulation modeled ar
 ## Highlights
 
 ### 1. Passenger Portal & Cabin Seat Map (`anasayfa.html`)
-- Interactive **Economy & Business** cabin seat selection grid.
+- Interactive **Boeing 737-800 Economy & Business** cabin seat selection grid (`#seats`).
 - Clear visual state management: *empty*, *selected (Economy/Business)*, *occupied*, and *unavailable*.
 - Real-time selected seat list and dynamic total price summary.
 
@@ -45,8 +45,7 @@ An interactive **Departure Control System (DCS)** learning simulation modeled ar
 │   ├── admin_panel.html   # Full DCS operations & analytics admin dashboard
 │   ├── images/            # Airline branding & visual assets
 │   └── README.md          # Short EN/TR training notice
-├── index.html             # Live demo landing page linking both DCS modules
-└── aurora.html            # Standalone AURORA themed HTML/CSS mini-page
+└── index.html             # Live demo landing page linking both DCS modules
 ```
 
 ---
